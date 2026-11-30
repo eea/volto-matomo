@@ -20,9 +20,6 @@
     "type": "git",
     "url": "git@github.com:eea/volto-matomo.git"
   },
-  "dependencies": {
-    "@datapunt/matomo-tracker-react": "0.3.1"
-  },
   "devDependencies": {
     "@cypress/code-coverage": "^3.10.0",
     "@plone/scripts": "workspace:*",

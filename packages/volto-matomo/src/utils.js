@@ -1,11 +1,5 @@
-import { createInstance } from '@datapunt/matomo-tracker-react';
+import { createInstance } from './tracker';
 import config from '@plone/volto/registry';
-
-/**
- * NOTE: this file exposes just a part of the Matomo React API. If you wish to
- * extend this file or to understand it better, this link may be helpful:
- * https://github.com/Amsterdam/matomo-tracker/tree/master/packages/react
- */
 
 const _matomo = {};
 
@@ -84,17 +78,13 @@ const doWithMatomo = (fn, matomoTrackerId) => {
     } = getMatomoParams(matomoTrackerId);
 
     if (siteId) {
-      /**
-       * NOTE: check this link to see all the available options
-       * https://www.npmjs.com/package/@datapunt/matomo-tracker-react
-       */
       _matomo[matomoTrackerId] = createInstance({
         urlBase,
         siteId,
         userId,
         trackerUrl,
         srcUrl,
-        // Add your own configuration
+        // Add your own configuration, see the options in tracker.js
         ...(config.settings.matomo || {}),
       });
 

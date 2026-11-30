@@ -27,6 +27,13 @@ With version 6.0.0 it is possible to have custom matomo settings based on the pa
 - `settings.matomoTrackerIdFn` is function with signature `(pathname) => trackerId:string`
 - `settings.matomoTrackers` is a mapping of `trackerId`s to `matomo` setting objects (all the keys for `config.settings` can be added to this object).
 
+More settings of the tracker go in `settings.matomo`:
+
+- `configurations`: extra Matomo instructions as `{ name: argument }`, for example `{ disableCookies: true }`
+- `heartBeat`: `{ active, seconds }`, on with 15 seconds when not set
+- `linkTracking`: track outlinks and downloads, `true` when not set
+- `disabled`: `true` loads no Matomo at all
+
 ## API
 
 There are four exports in `utils.js` (which can be imported from `volto-matomo/utils`, including from other Volto addons):
@@ -38,7 +45,7 @@ There are four exports in `utils.js` (which can be imported from `volto-matomo/u
 
 Note that the Matomo instance is behind the scenes lazy-loaded and cached.
 
-The default behavior of volto-matomo is a call to `trackPageView` in `utils.js`, with the `href` and `documentTitle` options, on every URL change as recorded by the `AppExtras` component in Volto. The `href` is taken from `props.content['@id']` received by the `MatomoAppExtra.jsx` component. The `utils.js` file exposes just a part of the Matomo React API. If you wish to extend it or to understand it better, [this link](https://github.com/Amsterdam/matomo-tracker/tree/master/packages/react) might be helpful.
+The default behavior of volto-matomo is a call to `trackPageView` in `utils.js`, with the `href` and `documentTitle` options, on every URL change as recorded by the `AppExtras` component in Volto. The `href` is taken from `props.content['@id']` received by the `MatomoAppExtra.jsx` component. Each call pushes instructions to `window._paq`, Matomo's [JavaScript tracking code](https://developer.matomo.org/guides/tracking-javascript-guide); `pushInstruction` sends any instruction it does not cover.
 
 ## Upgrade
 

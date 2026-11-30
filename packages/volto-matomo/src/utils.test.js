@@ -1,8 +1,8 @@
 import * as matomoUtils from './utils';
-import { createInstance } from '@datapunt/matomo-tracker-react';
+import { createInstance } from './tracker';
 import config from '@plone/volto/registry';
 
-vi.mock('@datapunt/matomo-tracker-react', () => ({
+vi.mock('./tracker', () => ({
   createInstance: vi.fn(),
 }));
 
